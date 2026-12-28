@@ -9,8 +9,11 @@ public class Chunker {
     private final int chunkSize;
     private final int overlap;
 
+    public Chunker() {
+        this(SearchConfig.chunkSize(), SearchConfig.chunkOverlap());
+    }
+
     public Chunker(int chunkSize, int overlap) {
-        // TODO: validate: chunkSize > 0 and 0 <= overlap < chunkSize
         if (chunkSize <= 0) {
             throw new IllegalArgumentException("chunkSize should be greater than 0");
         }
