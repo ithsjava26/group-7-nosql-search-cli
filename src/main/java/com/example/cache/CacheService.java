@@ -1,5 +1,6 @@
 package com.example.cache;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -76,7 +77,7 @@ public class CacheService {
      * @param result The result to cache
      */
     public void saveToCache(String query, List<String> result) {
-        cacheRepository.setWithTTL(cacheKey(query), TTL, result);
+        cacheRepository.setListWithTTL(cacheKey(query), TTL, result != null ? result : new ArrayList<>());
     }
 
     /**
@@ -91,14 +92,16 @@ public class CacheService {
 
     /**
      * Get the value stored in the cache for this query, if there is one
+     * If an empty list is found in the database, the optional returned is empty
      *
      * @param query The query to get the cached result for
      * @return The cached result
      */
     public Optional<List<String>> getFromCache(String query) {
-        Optional<List<String>> maybeCacheResult = Optional.ofNullable(
-                cacheRepository.listRange(
-                        cacheKey(query), 0, searchResultLength - 1));
+        List<String> cacheResult = cacheRepository.listRange(
+                cacheKey(query), 0, searchResultLength - 1);
+        Optional<List<String>> maybeCacheResult =
+                cacheResult == null || cacheResult.isEmpty() ? Optional.empty() : Optional.of(cacheResult);
         if (maybeCacheResult.isEmpty()) {
             cacheRepository.increment(CACHE_MISSES_KEY);
         } else {

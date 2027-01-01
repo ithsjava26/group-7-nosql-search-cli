@@ -32,7 +32,7 @@ class CacheRepositoryTest {
     void testSetWithTTL() {
         List<String> values = List.of("Java", "Redis");
 
-        repository.setWithTTL("key", 600, values);
+        repository.setListWithTTL("key", 600, values);
 
         verify(jedis).lpush("key", "Java", "Redis");
         verify(jedis).expire("key", 600);

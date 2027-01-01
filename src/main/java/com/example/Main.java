@@ -56,7 +56,7 @@ public class Main {
             if (!scanner.hasNextLine()) {
                 return;
             }
-            String[] parts = scanner.nextLine().trim().split("\\s+", 2);
+            String[] parts = scanner.nextLine().trim().split("\\s+", 3);
             String argument1 = parts.length > 1 ? parts[1] : "";
             String argument2 = parts.length > 2 ? parts[2] : "";
 
@@ -81,7 +81,8 @@ public class Main {
             System.out.println("Please enter a valid search type: (f/v)");
             return;
         }
-
+        cacheService.incrementSearchCount();
+        cacheService.saveToHistory(query);
         Optional<List<String>> cacheResult = cacheService.getFromCache(query);
         if(cacheResult.isPresent()) {
             printSearchResult(cacheResult.get());

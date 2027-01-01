@@ -64,7 +64,7 @@ class CacheServiceTest {
 
         service.saveToCache("Java", results);
 
-        verify(repository).setWithTTL(
+        verify(repository).setListWithTTL(
                 "search:java", 600, results
         );
     }

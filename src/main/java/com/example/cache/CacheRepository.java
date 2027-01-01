@@ -27,7 +27,7 @@ public class CacheRepository {
         jedis.incr(key);
     }
 
-    public void setWithTTL(String key, int ttl, List<String> value) {
+    public void setListWithTTL(String key, int ttl, List<String> value) {
         jedis.lpush(key, value.toArray(new String[0]));
         jedis.expire(key, ttl);
     }
